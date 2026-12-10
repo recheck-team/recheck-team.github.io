@@ -1,5 +1,28 @@
 # 리체크 계정 삭제 안내
 
+<div id="deletion-result" hidden style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:16px 0;background:#f6f8fa">
+<p id="deletion-result-title" style="font-weight:700;margin:0 0 6px"></p>
+<p id="deletion-result-body" style="margin:0"></p>
+</div>
+<script>
+(function () {
+  var messages = {
+    deleted: ["계정을 지웠습니다", "리체크 계정과 서버에 있던 정보를 지웠고, 카카오나 네이버와 리체크의 연결도 끊었습니다. 정해진 기간 동안 남는 정보는 아래 「지우는 정보와 남는 정보」에서 볼 수 있습니다."],
+    not_found: ["지울 계정을 찾지 못했습니다", "로그인한 계정으로 가입한 리체크 계정이 없습니다. 이미 지웠거나 다른 계정으로 가입했을 수 있습니다. 가입할 때 쓴 카카오나 네이버 계정으로 다시 로그인해 주세요."],
+    failed: ["계정을 지우지 못했습니다", "잠시 뒤 다시 시도해 주세요. 계속 되지 않으면 recheck.help@gmail.com으로 문의해 주세요. 받은 날부터 10일 안에 답합니다."],
+    cancelled: ["계정을 지우지 않았습니다", "로그인을 마치지 않아 아무것도 지우지 않았습니다. 계정을 지우려면 아래에서 다시 로그인해 주세요."]
+  };
+  var result = new URLSearchParams(window.location.search).get("result");
+  if (!result || !Object.prototype.hasOwnProperty.call(messages, result)) return;
+  document.getElementById("deletion-result-title").textContent = messages[result][0];
+  document.getElementById("deletion-result-body").textContent = messages[result][1];
+  var box = document.getElementById("deletion-result");
+  box.hidden = false;
+  box.setAttribute("role", "status");
+})();
+</script>
+
+
 리체크(Google Play 개발자 계정: 소솔빈(Solbeen So), 운영자: 이근원) 계정과 서버에 있는 정보를 지우는 방법을 안내합니다.
 
 ## 앱이 휴대폰에 있을 때
